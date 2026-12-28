@@ -1,0 +1,25 @@
+//@version=6
+// Sample EMA-cross strategy that reports signals to the Command Center webhook.
+// This is a wiring example, not a tested edge. Backtest and understand any strategy before using it.
+strategy("Command Center Alerts", overlay = true, default_qty_type = strategy.fixed, default_qty_value = 1)
+
+token    = input.string("", "Webhook token (from the TradingView page)")
+fastLen  = input.int(9, "Fast EMA")
+slowLen  = input.int(21, "Slow EMA")
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+plot(fast, color = color.lime)
+plot(slow, color = color.blue)
+
+payload(action) =>
+    '{"token":"' + token + '","symbol":"' + syminfo.ticker + '","action":"' + action + '","price":' + str.tostring(close) + ',"strategy":"EMA cross","timeframe":"' + timeframe.period + '"}'
+
+if ta.crossover(fast, slow) and barstate.isconfirmed
+    strategy.entry("Long", strategy.long)
+    alert(payload("buy"), alert.freq_once_per_bar_close)
+if ta.crossunder(fast, slow) and barstate.isconfirmed
+    strategy.entry("Short", strategy.short)
+    alert(payload("sell"), alert.freq_once_per_bar_close)
+// Create the alert with condition "Any alert() function call" and paste your webhook URL.
+// Note: a script input token is visible to anyone you share the script or chart with.

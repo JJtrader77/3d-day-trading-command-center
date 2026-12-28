@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+test-artifacts
+# journal exports
+trading-backup-*.json
+trades-*.csv
+trading-report-*.pdf
+*.zip

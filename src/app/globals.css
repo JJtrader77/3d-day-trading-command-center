@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #020405;
+  --color-neon: #39ff88;
+  --color-volt: #2fa8ff;
+  --color-silver: #c3ccd6;
+  --color-mute: #7d8896;
+  --color-loss: #ff5470;
+  --color-warn: #ffc247;
+}
+:root { color-scheme: dark; }
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, rgb(47 168 255 / 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(57 255 136 / 0.08), transparent 60%), var(--color-void);
+  background-attachment: fixed; color: var(--color-silver); min-height: 100vh;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+/* In the components layer so utilities such as lg:hidden still win. */
+@layer components {
+.num { font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.glass { background: linear-gradient(160deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018)); border: 1px solid rgb(195 204 214 / 0.13); border-radius: 14px; backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 40px rgb(0 0 0 / 0.45); }
+.input { width: 100%; background: rgb(0 0 0 / 0.55); border: 1px solid rgb(195 204 214 / 0.18); border-radius: 8px; padding: 0.5rem 0.7rem; color: #eef3f8; font-size: 0.9rem; }
+.input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--color-volt); outline-offset: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border-radius: 8px; border: 1px solid rgb(47 168 255 / 0.45); background: rgb(47 168 255 / 0.12); color: #dff0ff; padding: 0.5rem 0.9rem; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: box-shadow .2s, background .2s, transform .1s; }
+.btn:hover { background: rgb(47 168 255 / 0.22); box-shadow: 0 0 18px rgb(47 168 255 / 0.35); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.btn-go { border-color: rgb(57 255 136 / 0.55); background: rgb(57 255 136 / 0.13); color: #d9ffe8; }
+.btn-go:hover { background: rgb(57 255 136 / 0.24); box-shadow: 0 0 18px rgb(57 255 136 / 0.35); }
+.btn-ghost { border-color: rgb(195 204 214 / 0.2); background: transparent; color: var(--color-silver); }
+.btn-danger { border-color: rgb(255 84 112 / 0.5); background: rgb(255 84 112 / 0.1); color: #ffd5dc; }
+table.grid-table { width: 100%; font-size: 0.85rem; border-collapse: collapse; }
+.grid-table th { text-align: left; font-weight: 500; color: var(--color-mute); padding: 0.45rem 0.6rem; border-bottom: 1px solid rgb(195 204 214 / 0.14); white-space: nowrap; }
+.grid-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid rgb(195 204 214 / 0.07); white-space: nowrap; }
+input[type="range"] { accent-color: var(--color-neon); width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
