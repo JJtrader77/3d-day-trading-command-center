@@ -57,7 +57,7 @@ begin
   foreach t in array array['strategies','trades','psych_entries','alerts','settings','webhook_tokens'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('create policy own_rows on public.%I for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid())', t);
-    execute format('revoke all on public.%I from anon', t);
+    execute format('revoke all on public.%I from anon, authenticated', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
   end loop;
 end $$;
@@ -86,7 +86,8 @@ grant execute on function public.ingest_alert(text,text,text,double precision,te
 -- Private screenshot storage, one folder per user.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('screenshots', 'screenshots', false, 5242880, array['image/png','image/jpeg','image/webp','image/gif'])
-on conflict (id) do nothing;
+on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists screenshots_own on storage.objects;
 create policy screenshots_own on storage.objects for all to authenticated
   using (bucket_id = 'screenshots' and (storage.foldername(name))[1] = auth.uid()::text)
   with check (bucket_id = 'screenshots' and (storage.foldername(name))[1] = auth.uid()::text);
